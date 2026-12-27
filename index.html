@@ -260,7 +260,7 @@
     const STORAGE_KEY = 'gruppe_b_rallye_top20_v1';
     // Paste a JSON endpoint URL (e.g. JSONBlob / Pantry / npoint) to share Top 20 across visitors.
     // Leave empty ('') to use localStorage only.
-    const HIGHSCORE_JSON_URL = 'https://api.npoint.io/0776179866920e4197ba';
+    const HIGHSCORE_JSON_URL = 'https://getpantry.cloud/apiv1/pantry/83854713-28af-4cb8-a4bf-459e76eb9a50/basket/groupbthunderlove';
 
     const hasRemoteJson = /^https?:\/\//i.test(HIGHSCORE_JSON_URL.trim());
 
@@ -328,7 +328,8 @@
                 hsEntries = sortAndTrim(extractScoresPayload(data));
                 saveLocalScores(hsEntries);
                 this.notify('ONLINE');
-            } catch (_) {
+            } catch (err) {
+                console.warn('Highscore GET failed:', err);
                 this.notify('OFFLINE');
             }
         },
@@ -361,14 +362,15 @@
                 const putRes = await fetch(HIGHSCORE_JSON_URL, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(merged)
+                    body: JSON.stringify({ scores: merged })
                 });
                 if (!putRes.ok) throw new Error('HTTP ' + putRes.status);
 
                 hsEntries = merged;
                 saveLocalScores(hsEntries);
                 this.notify('ONLINE');
-            } catch (_) {
+            } catch (err) {
+                console.warn('Highscore PUT failed:', err);
                 this.notify('OFFLINE');
             }
         }
