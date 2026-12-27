@@ -330,7 +330,8 @@
                 this.notify('ONLINE');
             } catch (err) {
                 console.warn('Highscore GET failed:', err);
-                this.notify('OFFLINE');
+                const reason = err && err.message ? err.message : 'CORS/NET';
+                this.notify('OFFLINE (' + reason + ')');
             }
         },
         async save(entry) {
@@ -371,7 +372,8 @@
                 this.notify('ONLINE');
             } catch (err) {
                 console.warn('Highscore PUT failed:', err);
-                this.notify('OFFLINE');
+                const reason = err && err.message ? err.message : 'CORS/NET';
+                this.notify('OFFLINE (' + reason + ')');
             }
         }
     };
